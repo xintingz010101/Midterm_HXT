@@ -1,0 +1,314 @@
+<!-- AI使用說明：先描述我想要的網頁給ChatGPT請他寫個html+css+js初稿，然後再下載檔案開啟自己再理解修改調整。
+以下連結即是我與ChatGPT的對話
+https://chatgpt.com/share/6ace539e-6aa8-83e8-b49f-cdc28cfd467f
+
+---分隔線---
+我的提示詞：
+我現在想設計一個網頁，請麻煩你幫我先寫份程式初稿，分別要有 html, CSS, js 檔，並且備注清楚哪裡在做什麼或提供我建議，以便我修改或增減
+「初始頁面」中間有一個愛心，初始為灰色，愛心兩側分別是兩個長方形區塊，左邊的區塊大大的一個「寒」字，右邊則是「婷」，兩個區塊的框線初始分別是淺藍和淺粉，滑鼠經過會泛起光暈並且顏色加深一點點，初始背景色是淺白色。
+然後愛心後面希望可以有一個字母Z可以被旋轉轉動，旋轉會影響畫面變模糊直到純白一片只剩下z，可以透過旋轉回到清晰頁面狀態。
+中間愛心點擊可選擇欲更換顏色，顏色更換時會依據偏藍或是偏紅一點影響愛心下面的拉桿往左或往右，當然也可以直接自己手動拉拉桿，也會影響愛心顏色改變，但就只是變偏紅或藍，同時還會影響兩張網頁背景顏色的透明度，寒跟婷分別有一張對應的網頁背景，寒是冰藍色背景、婷是暗紅色，兩者混雜時希望能調出粉色或紫色，可以調整婷的背景不一定要是暗紅。
+當拉桿偏向的區塊就會出現「前往」的按鍵可供點擊，當然同時另一區塊也就完全不能互動，點擊前往就會切換成對應頁面（可以是該區塊直接放大成整個頁面版面），而寒的區塊會變成大大的過去浮水印在底色，然後有三個單選選項，分別是網絡、現實、自殺，其中一旦點網絡就沒辦法取消選擇了，自殺也是，但自殺可透過反覆點擊現實至一定次數成功選取現實後，被自動取消選擇自殺，這之後所有選項就都可以自由點擊或取消，變回正常的單選題。
+而婷的區塊則是變成未來，然後中間一樣列了三點，不過是多選題可複選的選項，並且選項可以被自由填寫，此外，假設填入心寒則回到過去，填入心婷則切換到「現在頁面」。
+現在頁面還有一個方式可啟動出現，就是一次性把滑桿從中間拉到零再拉到滿的時候，或是愛心顏色選到紫色。現在頁面一樣背後有一個大大的浮水印是「現在」，而中間有個輸入框，可以被輸入文字，會改變「現在」的字為使用者輸入的文字，一旦輸入完文字且按下enter，輸入框就會變成按鈕不得再更改，而按鈕上的文字就是使用者輸入的文字，當使用者按下按鈕則回到初始頁面。
+以上，有沒有什麼需要我再補充說明的，或是建議可以改成如何能讓互動指引更明顯。 
+
+---分隔線---
+寫程式過程也有使用 Antigravity IDE 的 AI 輔助，包括他的自動註解功能
+另外也有右側的對話，以下是我的提示詞互動紀錄：
+- 假設使用者先在未來中輸入了文字把第一行選項固定了，那如果載到過去點了單選題，不要覆蓋掉使用者已輸入的框框，而是輸入文字在下一個框框，這要怎麼做，另外，如果切換單選選項，就覆蓋掉原本的單選選項輸入
+- 我想加一個背景底，都是0101010101……滿版的01然後有會呼吸的動態感，一下出現一下消失，但就算出現時的時候的透明度也很低，然後同時也有打字字串往一個方向出現增加的動態感
+
+---分隔線---
+就是說話說我覺得他做得比我想做的還要好還要多哇啊……
+另外，由於一週時間有限，且還有其他課業，因此會再透過期中作業的機會把這份網頁做更多完善！以及豐富內容、功能與細節！
+也會再補充整理我修改的部分以及新增與修改的過程，由於這次作業沒有報告就暫時先不花時間整理與說明，還有也會再補上完整的網頁互動說明與理念
+
+-->
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbfaf9" />
+  <title>01 心間 01</title>
+
+  <!-- 載入 Google Fonts 的字體服務 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Dancing+Script:wght@400..700&family=Eagle+Lake&family=LXGW+WenKai+TC:wght@400;700&display=swap"
+    rel="stylesheet">
+  <!-- 直接複製 Google Fonts 的字體服務的程式碼 -->
+
+  <link rel="stylesheet" href="HXTz.css" />
+  <script src="HXTz.js" defer></script>
+</head>
+
+<body data-view="home">
+  <!-- 背景色混合層：由 JS 根據拉桿位置調整透明度 -->
+  <div class="ambient-background" aria-hidden="true">
+    <canvas class="binary-canvas" id="binaryCanvas"></canvas>
+    <div class="ambient-tint ambient-tint--cold" id="coldTint"></div>
+    <div class="ambient-tint ambient-tint--warm" id="warmTint"></div>
+  </div>
+
+  <main id="appRoot"> <!-- appRoot 意思是 app 的根目錄 -->
+    <!-- ==================== 初始頁面 ==================== -->
+    <section class="view home-view" id="homeView" aria-labelledby="homeTitle">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">H <span>Ｘ</span> T</div>
+        <div class="header-copy">
+          <p class="eyebrow">114041017</p>
+          <h1 id="homeTitle">在心之間</h1>
+        </div>
+        <!-- 右上角背景音樂播放器 -->
+        <div class="music-widget" id="musicWidget">
+          <button class="music-disc" id="musicToggle" type="button" aria-label="暫停音樂" title="播放 / 暫停">
+            <span class="music-icon">♫</span>
+            <span class="music-slash"></span>
+          </button>
+
+          <div class="music-info">
+            <span class="music-title" id="musicTitle">心電台</span>
+            <span class="music-artist" id="musicArtist">等待音樂</span>
+          </div>
+
+          <button class="music-next" id="musicNext" type="button" aria-label="播放下一首" title="下一首">↗</button>
+        </div>
+
+        <!-- 真正的音訊播放器，不顯示原生控制列 -->
+        <audio id="backgroundMusic" preload="auto"></audio>
+
+
+      </header>
+
+      <div class="home-stage" id="homeStage">
+        <!-- 左側：寒／過去 -->
+        <article class="side-card side-card--cold" id="coldCard" aria-label="寒：過去">
+          <div class="side-card__topline">
+            <span>01 / PAST</span>
+            <span class="side-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="side-card__main">
+            <span class="side-card__character">寒</span>
+            <p class="side-card__subtitle">往回走一點</p>
+          </div>
+          <div class="side-card__footer">
+            <span class="side-card__hint">冰藍</span>
+            <button class="enter-button" id="goPastButton" type="button" hidden>
+              前往過去 <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 中央：Z 在愛心後方；愛心按鈕可開啟選色面板 -->
+        <div class="heart-center">
+          <div class="heart-stage" id="heartStage" aria-label="愛心與旋轉字母 Z">
+            <div class="z-back" id="zBack" aria-label="拖曳 Z 旋轉">Z</div>
+            <button class="heart-button" id="heartButton" type="button" aria-label="選擇愛心顏色" aria-expanded="false"
+              aria-controls="heartPalette">
+              <svg class="heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <path
+                  d="M50 84.5 12.2 48.3C-4.3 31.8 7.9 7 28.8 7c10.1 0 17.1 5.6 21.2 13.1C54.1 12.6 61.1 7 71.2 7c20.9 0 33.1 24.8 16.6 41.3Z" />
+              </svg>
+              <span class="heart-button__shine" aria-hidden="true"></span>
+            </button>
+
+            <!-- 點愛心後才展開，避免初始畫面太擁擠 -->
+            <div class="heart-palette" id="heartPalette" hidden>
+              <div class="heart-palette__heading">
+                <strong>選擇心的顏色</strong>
+                <button class="palette-close" id="closePaletteButton" type="button" aria-label="關閉選色面板">×</button>
+              </div>
+              <div class="swatch-list" role="group" aria-label="預設顏色">
+                <button type="button" class="color-swatch" data-color="#91c6e9" data-value="4" aria-label="冰藍色"
+                  title="冰藍"></button>
+                <button type="button" class="color-swatch" data-color="#a8c7e7" data-value="23" aria-label="霧藍色"
+                  title="霧藍"></button>
+                <button type="button" class="color-swatch" data-color="#b9a8d8" data-value="40" data-now="true"
+                  aria-label="薰衣草紫" title="薰衣草紫"></button>
+                <button type="button" class="color-swatch color-swatch--purple" data-color="#a887d2" data-value="50"
+                  data-now="true" aria-label="紫色" title="紫色"></button>
+                <button type="button" class="color-swatch" data-color="#df9caf" data-value="78" aria-label="玫瑰粉色"
+                  title="玫瑰粉"></button>
+                <button type="button" class="color-swatch" data-color="#c9798b" data-value="96" aria-label="暗玫紅色"
+                  title="暗玫紅"></button>
+              </div>
+              <label class="custom-color-label" for="customColor">
+                <span>或自訂顏色</span>
+                <input id="customColor" type="color" value="#a887d2" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：婷／未來 -->
+        <article class="side-card side-card--warm" id="warmCard" aria-label="婷：未來">
+          <div class="side-card__topline">
+            <span>02 / FUTURE</span>
+            <span class="side-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="side-card__main">
+            <span class="side-card__character">婷</span>
+            <p class="side-card__subtitle">往前走一點</p>
+          </div>
+          <div class="side-card__footer">
+            <span class="side-card__hint">暖紅</span>
+            <button class="enter-button" id="goFutureButton" type="button" hidden>
+              前往未來 <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 拉桿：0 偏寒、50 中間、100 偏婷 -->
+      <section class="balance-control" aria-label="調整心的偏向">
+        <div class="balance-control__labels">
+          <span class="balance-label balance-label--cold"><b>寒</b><small>偏藍</small></span>
+          <span class="balance-label balance-label--middle"><b>中間</b><small>紫</small></span>
+          <span class="balance-label balance-label--warm"><b>婷</b><small>偏紅</small></span>
+        </div>
+        <input id="balanceSlider" class="balance-slider" type="range" min="0" max="100" value="50"
+          aria-label="在寒與婷之間調整偏向" />
+        <div class="balance-readout">
+          <p id="sliderMessage" aria-live="polite">心暫時停在中間。拖動拉桿，選擇靠近哪一端。</p>
+          <span id="rotationReadout" class="rotation-readout">視線清晰</span>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <!-- <p>按住字母 <b>Z</b>，沿著愛心周圍畫圓旋轉：越轉越模糊；反向旋轉，就能慢慢看清。</p> -->
+        <!-- <p class="hidden-route-hint">小提示：從中間按住拉桿，先拉到最左，再不放手拉到最右，可以抵達「現在」。</p> -->
+      </footer>
+    </section>
+
+    <!-- ==================== 寒：過去頁面 ==================== -->
+    <section class="view story-view past-view" id="pastView" aria-labelledby="pastTitle" hidden> <!-- 這一行的意思是頁面隱藏 -->
+      <div class="watermark watermark--past" aria-hidden="true">過去</div>
+      <header class="story-header">
+        <p class="eyebrow">01 / PAST · 寒</p>
+        <button class="quiet-back" type="button" data-back-home>↶ 回到初心</button>
+      </header>
+      <div class="story-content story-content--past">
+        <p class="story-kicker">有些選擇，會把人留在原地。</p>
+        <h2 id="pastTitle">你要如何記得過去？</h2>
+        <p class="story-description">選擇一個答案，看看它如何回應你；有些答案不能輕易撤回。</p>
+
+        <div class="past-choice-list" id="pastChoiceList" role="radiogroup" aria-label="過去的選擇">
+          <button class="past-choice" type="button" data-choice="network" role="radio" aria-checked="false">
+            <span class="past-choice__radio" aria-hidden="true"></span>
+            <span class="past-choice__copy"><strong>網絡</strong></span>
+            <!-- <span class="past-choice__symbol" aria-hidden="true">↗</span> -->
+          </button>
+          <button class="past-choice" type="button" data-choice="reality" role="radio" aria-checked="false">
+            <span class="past-choice__radio" aria-hidden="true"></span>
+            <span class="past-choice__copy"><strong>現實</strong><small id="realityHelper">回到此刻，重新看一次。</small></span>
+            <!-- <span class="past-choice__symbol" aria-hidden="true">·</span> -->
+          </button>
+          <button class="past-choice" type="button" data-choice="suicide" role="radio" aria-checked="false">
+            <span class="past-choice__radio" aria-hidden="true"></span>
+            <span class="past-choice__copy"><strong>自殺</strong></span>
+            <!-- <span class="past-choice__symbol" aria-hidden="true">×</span> -->
+          </button>
+        </div>
+        <p class="story-status" id="pastStatus" aria-live="polite">請選擇一項。選取「網絡」或「自殺」後，互動規則會改變。</p>
+      </div>
+      <p class="story-footnote">PAST IS NOT A PLACE YOU HAVE TO STAY.</p>
+    </section>
+
+    <!-- ==================== 婷：未來頁面 ==================== -->
+    <section class="view story-view future-view" id="futureView" aria-labelledby="futureTitle" hidden>
+      <div class="watermark watermark--future" aria-hidden="true">未來</div>
+      <header class="story-header">
+        <p class="eyebrow">02 / FUTURE · 婷</p>
+        <button class="quiet-back quiet-back--light" type="button" data-back-home>↶ 回到初心</button>
+      </header>
+      <div class="story-content story-content--future">
+        <p class="story-kicker">未來不是單選題。</p>
+        <h2 id="futureTitle">你還想留下哪些可能？</h2>
+        <p class="story-description">可以同時勾選多個答案，也可以把每一項改成你想寫的文字。</p>
+
+        <div class="future-choice-list" id="futureChoiceList">
+          <label class="future-option">
+            <input type="checkbox" class="future-option__check" />
+            <span class="future-option__box" aria-hidden="true">✓</span>
+            <span class="future-option__number">01</span>
+            <input class="future-option__text" type="text" maxlength="60" placeholder="寫下第一個可能性……"
+              aria-label="第一個未來選項" />
+          </label>
+          <label class="future-option">
+            <input type="checkbox" class="future-option__check" />
+            <span class="future-option__box" aria-hidden="true">✓</span>
+            <span class="future-option__number">02</span>
+            <input class="future-option__text" type="text" maxlength="60" placeholder="寫下第二個可能性……"
+              aria-label="第二個未來選項" />
+          </label>
+          <label class="future-option">
+            <input type="checkbox" class="future-option__check" />
+            <span class="future-option__box" aria-hidden="true">✓</span>
+            <span class="future-option__number">03</span>
+            <input class="future-option__text" type="text" maxlength="60" placeholder="寫下第三個可能性……"
+              aria-label="第三個未來選項" />
+          </label>
+        </div>
+        <p class="future-instructions">在任一列輸入「心寒」或「心婷」並按 Enter ，看看將前往何方。</p>
+      </div>
+      <p class="story-footnote story-footnote--light">THE FUTURE IS MADE OF POSSIBILITIES.</p> <!-- 這行字會出現在頁面下方 -->
+    </section>
+
+    <!-- ==================== 現在頁面 ==================== -->
+    <section class="view story-view now-view" id="nowView" aria-labelledby="nowTitle" hidden>
+      <div class="watermark watermark--now" id="nowWatermark" aria-hidden="true">現在</div>
+      <header class="story-header">
+        <p class="eyebrow">00 / NOW</p>
+        <!-- <button class="quiet-back" type="button" data-back-home>↶ 回到入口</button> -->
+      </header>
+      <div class="now-content">
+        <p class="story-kicker">如果只能留下此刻，你想為其取什麼名字？</p>
+        <h2 id="nowTitle" class="visually-hidden">命名現在</h2>
+        <div id="nowInputWrap" class="now-input-wrap">
+          <input id="nowInput" class="now-input" type="text" maxlength="36" autocomplete="off" placeholder="心的定義……"
+            aria-label="輸入此刻的名字" />
+          <p class="now-input-hint">輸入文字後按 Enter ，使其成為你此刻唯一的選擇。</p>
+        </div>
+        <button id="nowReturnButton" class="now-return-button" type="button" hidden></button>
+      </div>
+      <p class="story-footnote">THIS MOMENT IS YOURS.</p>
+    </section>
+  </main>
+
+  <!-- 白霧覆蓋層與前景 Z：前景 Z 在畫面變白時仍保持清晰 -->
+  <div class="white-wash" id="whiteWash" aria-hidden="true"></div>
+  <div class="z-front" id="zFront" aria-hidden="true">Z</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 背景星點 -->
+  <div class="background-stars"></div>
+
+  <!-- 自訂鼠標 -->
+  <div class="custom-cursor" aria-hidden="true">
+    <svg class="cursor-star" viewBox="0 0 40 40">
+      <path d="M20 1 L24 16 L39 20 L24 24 L20 39 L16 24 L1 20 L16 16 Z" fill="currentColor" />
+    </svg>
+
+    <svg class="cursor-heart" viewBox="0 0 40 40">
+      <path d="M20 35 C16 31 4 23 4 13
+             C4 4 15 2 20 11
+             C25 2 36 4 36 13
+             C36 23 24 31 20 35 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+
+  <!-- 星塵與點擊光圈的容器 -->
+  <div class="effects-layer" aria-hidden="true"></div>
+
+
+</body>
+
+</html>
